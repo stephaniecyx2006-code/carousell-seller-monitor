@@ -1,14 +1,13 @@
-
 name: Carousell Seller Monitor
 
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  test:
+  monitor:
     runs-on: ubuntu-latest
 
     steps:
@@ -20,8 +19,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Telegram test
+      - name: Run monitor
         run: python monitor.py
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+      - name: Save detected listings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seen_listings.json
+          git diff --cached --quiet || git commit -m "Update seen listings"
+          git push
