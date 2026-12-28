@@ -1,0 +1,36 @@
+{
+  "data": {
+    "results": [
+      {
+        "listingCard": {
+          "id": "1453021126",
+          "title": "Kindle paperwhite",
+          "price": "RM238",
+          "seller": {
+            "username": "alanyeoh83"
+          }
+        }
+      },
+      {
+        "listingCard": {
+          "id": "1453020282",
+          "title": "Kindle Paperwhite 4",
+          "price": "RM187",
+          "seller": {
+            "username": "alanyeoh83"
+          }
+        }
+      },
+      {
+        "listingCard": {
+          "id": "9999999999",
+          "title": "Other seller item",
+          "price": "RM100",
+          "seller": {
+            "username": "another_seller"
+          }
+        }
+      }
+    ]
+  }
+}
