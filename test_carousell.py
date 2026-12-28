@@ -1,22 +1,20 @@
 import urllib.request
+import urllib.error
 
 url = "https://www.carousell.com.my/u/alanyeoh83/"
 
-request = urllib.request.Request(
-    url,
-    headers={
-        "User-Agent": "Mozilla/5.0"
-    }
-)
+request = urllib.request.Request(url)
 
 try:
     with urllib.request.urlopen(request, timeout=20) as response:
-        html = response.read().decode("utf-8", errors="replace")
+        print("Status:", response.status)
+        print("Headers:", response.headers)
 
-    print("HTTP Status:", response.status)
-    print("Page length:", len(html))
-    print("Seller found:", "alanyeoh83" in html)
+except urllib.error.HTTPError as error:
+    print("Status:", error.code)
+    print("Response headers:")
+    for key, value in error.headers.items():
+        print(f"{key}: {value}")
 
-except Exception as error:
-    print("Request failed:", error)
-    raise
+    print("\nResponse body:")
+    print(error.read(2000).decode("utf-8", errors="replace"))
